@@ -18,7 +18,8 @@ use Illuminate\Support\Facades\Gate;
 use App\Http\Resources\MessageResource;
 use Illuminate\Http\Request;
 use App\Http\Requests\Conversations\UpdateAvatarRequest;
-
+use App\Http\Requests\Conversations\UpdateParticipantsRequest;
+use App\Models\User;
 
 class ConversationController extends Controller
 {
@@ -278,5 +279,48 @@ class ConversationController extends Controller
         return response()->json([
             'message' => __('messages.conversation_deleted'),
         ]);
+    }
+
+    public function updateParticipants(UpdateParticipantsRequest $request,Conversation $conversation)
+    {
+        Gate::authorize('updateParticipants',$conversation);
+
+        $sentIds=collect($request->validated('participant_ids'))
+        ->map(fn ($id) => (int) $id)
+        ->push($conversation->project->owner_id) // the owner always stays in the channel
+        ->unique()
+        ->values();
+
+        $currentIds=collect($conversation->participants()->pluck('users.id'))->map(fn ($id) => (int) $id);
+
+        $toAttachIds=$sentIds->diff($currentIds)->values()->all();
+        $toDetachIds=$currentIds->diff($sentIds)->values()->all();
+
+        DB::transaction(function () use ($conversation,$toAttachIds,$toDetachIds){
+            $conversation->participants()->attach($toAttachIds,['last_read_at'=>now()]);
+
+            $conversation->participants()->detach($toDetachIds);
+        });
+
+        $participants = $conversation->participants()
+        ->select('users.id', 'users.name', 'users.avatar')
+        ->orderBy('users.name')
+        ->get()
+        ->map(fn (User $u) => [
+            'id'     => $u->id,
+            'name'   => $u->name,
+            'avatar' => $u->avatar,
+        ]);
+
+        return response()->json([
+            'message' => __('messages.participants_updated'),
+            'data'    => [
+                'participants' => $participants,
+                'added_ids'    => $toAttachIds,
+                'removed_ids'  => $toDetachIds,
+            ],
+        ]);
+
+
     }
 }

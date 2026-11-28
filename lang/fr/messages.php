@@ -50,4 +50,7 @@ return [
     'conversation_deleted' => 'Conversation supprimée avec succès.',
     'cannot_delete_conversation' => 'Seul le propriétaire du projet peut supprimer ce canal.',
     'public_channel_cannot_be_deleted' => 'Le canal public ne peut pas être supprimé.',
+    'participants_updated' => 'Participants mis à jour avec succès.',
+    'public_channel_members_locked' => 'Les membres du canal public suivent les membres du projet.',
+    'only_owner_can_manage_participants' => 'Seul le propriétaire du projet peut gérer les participants du canal.',
 ];

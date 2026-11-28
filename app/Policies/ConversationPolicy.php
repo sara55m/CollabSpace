@@ -115,4 +115,21 @@ class ConversationPolicy
             ->where('theirs.user_id', $otherId)
             ->exists();
     }
+
+    public function updateParticipants(User $user, Conversation $conversation): Response
+    {
+        //updating conversation participants is only allowed for project team channels
+        
+        if ($conversation->type !== ConversationType::Project) {
+            return Response::deny();
+        }
+
+        if ($conversation->is_public) {
+            return Response::deny(__('messages.public_channel_members_locked'));
+        }
+
+        return $conversation->project->owner_id === $user->id
+            ? Response::allow()
+            : Response::deny(__('messages.only_owner_can_manage_participants'));
+    }
 }

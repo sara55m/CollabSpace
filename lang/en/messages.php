@@ -50,4 +50,7 @@ return [
     'conversation_deleted' => 'Conversation deleted successfully.',
     'cannot_delete_conversation' => 'Only the project owner can delete this channel.',
     'public_channel_cannot_be_deleted' => 'The public channel cannot be deleted.',
+    'participants_updated' => 'Participants updated successfully.',
+    'public_channel_members_locked' => 'The public channel members follow the project members.',
+    'only_owner_can_manage_participants' => 'Only the project owner can manage channel participants.',
 ];

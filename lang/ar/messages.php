@@ -50,4 +50,7 @@ return [
     'conversation_deleted' => 'تم حذف المحادثة بنجاح.',
     'cannot_delete_conversation' => 'يمكن لمالك المشروع فقط حذف هذه القناة.',
     'public_channel_cannot_be_deleted' => 'لا يمكن حذف القناة العامة.',
+    'participants_updated' => 'تم تحديث المشاركين بنجاح.',
+    'public_channel_members_locked' => 'أعضاء القناة العامة هم أعضاء المشروع.',
+    'only_owner_can_manage_participants' => 'يمكن لمالك المشروع فقط إدارة مشاركي القناة.',
 ];

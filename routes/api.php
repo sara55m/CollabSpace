@@ -45,6 +45,8 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::patch('{conversation}', 'update');
             Route::delete('{conversation}', 'destroy');
 
+            Route::put('{conversation}/participants', 'updateParticipants');
+
             Route::post('{conversation}/read', 'markAsRead');
             Route::post('{conversation}/avatar', 'updateAvatar');
             Route::delete('{conversation}/avatar', 'destroyAvatar');
