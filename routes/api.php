@@ -50,13 +50,12 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('{conversation}/read', 'markAsRead');
             Route::post('{conversation}/avatar', 'updateAvatar');
             Route::delete('{conversation}/avatar', 'destroyAvatar');
-
-            Route::post('{conversation}/messages', 'sendMessage')->middleware('throttle:60,1');
         });
 
         //conversation messages
         Route::controller(MessageController::class)->group(function () {
             Route::get('conversations/{conversation}/messages', 'index');
+            Route::post('conversations/{conversation}/messages', 'store')->middleware('throttle:60,1');
 
             Route::patch('messages/{message}', 'update');
             Route::delete('messages/{message}', 'destroy');

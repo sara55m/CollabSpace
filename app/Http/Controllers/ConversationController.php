@@ -6,7 +6,6 @@ use App\Enums\ConversationType;
 use App\Http\Requests\Conversations\IndexRequest;
 use App\Http\Requests\Conversations\StoreRequest;
 use App\Http\Requests\Conversations\UpdateRequest;
-use App\Http\Requests\Messages\StoreRequest as MessagesStoreRequest;
 use App\Http\Resources\ConversationResource;
 use Illuminate\Http\JsonResponse;
 use App\Models\Conversation;
@@ -15,11 +14,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Gate;
-use App\Http\Resources\MessageResource;
 use Illuminate\Http\Request;
 use App\Http\Requests\Conversations\UpdateAvatarRequest;
 use App\Http\Requests\Conversations\UpdateParticipantsRequest;
 use App\Models\User;
+use App\Events\ParticipantsUpdated;
 
 class ConversationController extends Controller
 {
@@ -133,6 +132,14 @@ class ConversationController extends Controller
                         $conversation->update(['avatar' => $storedPath]);
                     }
 
+                    $ids = $conversation->participantIds();
+
+                    broadcast(new ParticipantsUpdated($ids, [
+                        'conversation_id' => $conversation->id,
+                        'added_ids'       => $ids,
+                        'removed_ids'     => [],
+                    ]))->toOthers();
+
                     return $conversation;
                 });
             } catch (\Throwable $e) {
@@ -148,58 +155,6 @@ class ConversationController extends Controller
             ->additional(['message' => __('messages.conversation_created')])
             ->response()
             ->setStatusCode($conversation->wasRecentlyCreated ? 201 : 200);
-    }
-
-    public function sendMessage(MessagesStoreRequest $request, Conversation $conversation): JsonResponse
-    {
-        Gate::authorize('sendMessage', $conversation);
-
-        $user = $request->user();
-        $storedPaths = [];
-
-        try {
-            $message = DB::transaction(function () use ($request, $conversation, $user, &$storedPaths) {
-                $message = $conversation->messages()->create([
-                    'user_id' => $user->id,
-                    'body'    => $request->validated('body'),
-                ]);
-
-                foreach ($request->file('attachments', []) as $file) {
-                    $path = $file->store(
-                        "conversations/{$conversation->id}/messages/{$message->id}",
-                        'local'
-                    );
-
-                    $storedPaths[] = $path;
-
-                    $message->attachments()->create([
-                        'path'      => $path,
-                        'name'      => $file->getClientOriginalName(),
-                        'mime_type' => $file->getMimeType(),
-                        'size'      => $file->getSize(),
-                    ]);
-                }
-
-                // the sender has seen everything up to their own message
-                $conversation->participants()->updateExistingPivot($user->id, [
-                    'last_read_at' => $message->created_at,
-                ]);
-
-                return $message;
-            });
-        } catch (\Throwable $e) {
-            // the database rolled back, so cleanup storage
-            Storage::disk('local')->delete($storedPaths);
-
-            throw $e;
-        }
-
-        $message->load(['sender:id,name,avatar', 'attachments']);
-
-        return (new MessageResource($message))
-            ->additional(['message' => __('messages.message_sent')])
-            ->response()
-            ->setStatusCode(201);
     }
 
     public function markAsRead(Request $request, Conversation $conversation): JsonResponse
@@ -272,9 +227,17 @@ class ConversationController extends Controller
     {
         Gate::authorize('delete', $conversation);
 
+        $participantIds = $conversation->participantIds();
+
         DB::transaction(function () use ($conversation) {
             $conversation->delete();
         });
+
+        broadcast(new ParticipantsUpdated($participantIds, [
+            'conversation_id' => $conversation->id,
+            'added_ids'       => [],
+            'removed_ids'     => $participantIds,
+        ]))->toOthers();
 
         return response()->json([
             'message' => __('messages.conversation_deleted'),
@@ -311,6 +274,17 @@ class ConversationController extends Controller
             'name'   => $u->name,
             'avatar' => $u->avatar,
         ]);
+
+        if ($toAttachIds || $toDetachIds) {
+            broadcast(new ParticipantsUpdated(
+                array_values(array_unique([...$conversation->participantIds(), ...$toDetachIds])),
+                [
+                    'conversation_id' => $conversation->id,
+                    'added_ids'       => $toAttachIds,
+                    'removed_ids'     => $toDetachIds,
+                ],
+            ))->toOthers();
+        }
 
         return response()->json([
             'message' => __('messages.participants_updated'),

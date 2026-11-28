@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h3>Realtime test</h3>
+  <input id="key" placeholder="Pusher key">
+  <input id="cluster" placeholder="Cluster (e.g. eu)">
+  <input id="userId" placeholder="Your user id">
+  <input id="token" placeholder="Bearer token" size="40">
+  <button onclick="start()">Connect</button>
+  <pre id="log"></pre>
+
+  <script src="https://js.pusher.com/8.4/pusher.min.js"></script>
+  <script>
+    function write(text) { log.textContent += text + '\n'; }
+
+    function start() {
+      const pusher = new Pusher(key.value, {
+        cluster: cluster.value,
+        channelAuthorization: {
+          endpoint: '/api/broadcasting/auth',
+          headers: { Authorization: 'Bearer ' + token.value, Accept: 'application/json' },
+        },
+      });
+
+      const channel = pusher.subscribe('private-users.' + userId.value);
+
+      channel.bind('pusher:subscription_succeeded', () => write('subscribed'));
+      channel.bind('pusher:subscription_error', (e) => write('auth error: ' + JSON.stringify(e)));
+
+      ['message.sent', 'message.updated', 'message.deleted', 'conversation.participants_updated']
+        .forEach((name) => channel.bind(name, (data) => write(name + ': ' + JSON.stringify(data, null, 2))));
+    }
+  </script>
+</body>
+</html>

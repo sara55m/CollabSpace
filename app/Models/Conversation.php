@@ -60,6 +60,11 @@ class Conversation extends Model
             ->withTimestamps();
     }
 
+    public function participantIds(): array
+    {
+        return $this->participants()->pluck('users.id')->map(fn ($id) => (int) $id)->all();
+    }
+
     //conversation has many attachments through messages
     public function attachments(): HasManyThrough
     {
