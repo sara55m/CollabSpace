@@ -63,7 +63,9 @@ Route::middleware('auth:sanctum')->group(function(){
         });
 
         //meetings
-        Route::apiResource('meetings', MeetingController::class);
+        Route::get('meetings/calendar',[MeetingController::class,'calendar']);
+
+        Route::apiResource('meetings', MeetingController::class)->only(['store']);
 
 });
 

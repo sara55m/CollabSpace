@@ -37,6 +37,8 @@ class MeetingResource extends JsonResource
                 'avatar'   => $user->avatar,
                 'response' => $user->pivot->response,
             ])->values()),
+
+            'guests_count' => $this->whenCounted('guests_count'),
         ];
     }
 }
