@@ -24,10 +24,11 @@
 
       const channel = pusher.subscribe('private-users.' + userId.value);
 
-      channel.bind('pusher:subscription_succeeded', () => write('subscribed'));
-      channel.bind('pusher:subscription_error', (e) => write('auth error: ' + JSON.stringify(e)));
+    channel.bind('pusher:subscription_succeeded', () => write('subscribed'));
+    channel.bind('pusher:subscription_error', (e) => write('auth error: ' + JSON.stringify(e)));
 
-      ['message.sent', 'message.updated', 'message.deleted', 'conversation.participants_updated']
+    ['message.sent', 'message.updated', 'message.deleted',
+        'conversation.participants_updated', 'meeting.invited']
         .forEach((name) => channel.bind(name, (data) => write(name + ': ' + JSON.stringify(data, null, 2))));
     }
   </script>

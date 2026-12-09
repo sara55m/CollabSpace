@@ -53,4 +53,9 @@ return [
     'participants_updated' => 'تم تحديث المشاركين بنجاح.',
     'public_channel_members_locked' => 'أعضاء القناة العامة هم أعضاء المشروع.',
     'only_owner_can_manage_participants' => 'يمكن لمالك المشروع فقط إدارة مشاركي القناة.',
+
+    //meetings
+    'meeting_created'              => 'تم إنشاء الاجتماع بنجاح.',
+    'not_a_project_member'         => 'يمكنك إنشاء اجتماع في المشاريع التي أنت عضو فيها فقط.',
+    'guests_not_in_shared_project' => 'يمكنك دعوة المستخدمين الذين يشاركونك في مشروع واحد على الأقل فقط.',
 ];

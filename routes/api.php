@@ -7,6 +7,7 @@ use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\MeetingController;
 
 Route::prefix('auth')->group(function(){
 
@@ -60,6 +61,9 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::patch('messages/{message}', 'update');
             Route::delete('messages/{message}', 'destroy');
         });
+
+        //meetings
+        Route::apiResource('meetings', MeetingController::class);
 
 });
 

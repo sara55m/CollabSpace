@@ -82,7 +82,10 @@ class User extends Authenticatable
 
     public function meetings(): BelongsToMany
     {
-        return $this->belongsToMany(Meeting::class)->withTimestamps();
+        return $this->belongsToMany(Meeting::class)
+        ->using(MeetingParticipant::class)
+        ->withPivot('response')
+        ->withTimestamps();
     }
 
     public function organizedMeetings(): HasMany

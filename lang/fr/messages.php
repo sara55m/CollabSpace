@@ -53,4 +53,9 @@ return [
     'participants_updated' => 'Participants mis à jour avec succès.',
     'public_channel_members_locked' => 'Les membres du canal public suivent les membres du projet.',
     'only_owner_can_manage_participants' => 'Seul le propriétaire du projet peut gérer les participants du canal.',
+
+    //meetings
+    'meeting_created'              => 'Réunion créée avec succès.',
+    'not_a_project_member'         => 'Vous ne pouvez créer une réunion que dans un projet dont vous êtes membre.',
+    'guests_not_in_shared_project' => 'Vous ne pouvez inviter que des utilisateurs qui partagent au moins un projet avec vous.',
 ];
