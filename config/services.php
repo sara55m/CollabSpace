@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'groq' => [
+        'api_key' => env('GROQ_API_KEY'),
+        'transcription_model' => env('GROQ_TRANSCRIPTION_MODEL', 'whisper-large-v3'),
+        'summary_model'       => env('GROQ_SUMMARY_MODEL', 'openai/gpt-oss-20b'),
+    ],
+
 ];

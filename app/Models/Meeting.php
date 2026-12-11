@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Enums\MeetingProcessingStatus;
 use App\Enums\MeetingStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Meeting extends Model
 {
-    protected $fillable = ['project_id','organizer_id', 'title', 'starts_at','duration_minutes', 'note', 'status', 'join_url', 'recording_path', 'summary'];
+    protected $fillable = ['project_id','organizer_id', 'title', 'starts_at','duration_minutes', 'note', 'status', 'join_url', 'recording_path', 'summary','processing_status','processing_error','key_points'];
 
     protected function casts()
     {
@@ -17,6 +19,8 @@ class Meeting extends Model
             'starts_at'=>'datetime',
             'ends_at'=>'datetime',
             'status'=>MeetingStatus::class,
+            'processing_status'=>MeetingProcessingStatus::class,
+            'key_points'=>'array',
         ];
     }
 
@@ -36,6 +40,11 @@ class Meeting extends Model
         ->using(MeetingParticipant::class)
         ->withPivot('response')
         ->withTimestamps();
+    }
+
+    public function transcriptSegments(): HasMany
+    {
+        return $this->hasMany(MeetingTranscriptSegment::class);
     }
 
     //calculate the ending time

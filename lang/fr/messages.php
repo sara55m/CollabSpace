@@ -58,4 +58,18 @@ return [
     'meeting_created'              => 'Réunion créée avec succès.',
     'not_a_project_member'         => 'Vous ne pouvez créer une réunion que dans un projet dont vous êtes membre.',
     'guests_not_in_shared_project' => 'Vous ne pouvez inviter que des utilisateurs qui partagent au moins un projet avec vous.',
+
+    'processing_status' => [
+        'none'         => 'Aucun enregistrement',
+        'pending'      => 'En attente de traitement',
+        'transcribing' => 'Transcription en cours',
+        'summarizing'  => 'Résumé en cours',
+        'ready'        => 'Prêt',
+        'failed'       => 'Échec du traitement',
+    ],
+
+    'recording_uploaded'           => 'Enregistrement téléversé, traitement démarré.',
+    'recording_already_processing' => 'Cette réunion est déjà en cours de traitement.',
+    'only_organizer_can_upload'    => 'Seul l\'organisateur de la réunion peut téléverser l\'enregistrement.',
+    'not_meeting_participant'      => 'Vous n\'avez pas l\'autorisation de consulter la transcription de cette réunion.',
 ];

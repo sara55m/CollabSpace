@@ -28,6 +28,7 @@ class MeetingController extends Controller
                 'starts_at' => $startsAt,
                 'duration_minutes' => $validated['duration_minutes'],
                 'note' => $validated['note'],
+                'join_url'=>$validated['join_url'],
             ]);
 
             $guests = collect($validated['guest_ids'] ?? [])
@@ -72,7 +73,7 @@ class MeetingController extends Controller
                 $q->where('organizer_id', $user->id)
                 ->orWhereHas('guests', fn ($g) => $g->where('users.id', $user->id));
             })
-            ->where('starts_at', '<=', $to)   
+            ->where('starts_at', '<=', $to)
             ->where('ends_at', '>=', $from)
             ->with('guests:id,name,avatar')
             ->withCount('guests')

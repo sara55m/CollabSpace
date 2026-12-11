@@ -53,9 +53,23 @@ return [
     'participants_updated' => 'Participants updated successfully.',
     'public_channel_members_locked' => 'The public channel members follow the project members.',
     'only_owner_can_manage_participants' => 'Only the project owner can manage channel participants.',
-    
+
     //meetings
     'meeting_created'              => 'Meeting created successfully.',
     'not_a_project_member'         => 'You can only create a meeting in a project you are a member of.',
     'guests_not_in_shared_project' => 'You can only invite users who share at least one project with you.',
+
+    'processing_status' => [
+        'none'         => 'No recording',
+        'pending'      => 'Waiting to process',
+        'transcribing' => 'Transcribing',
+        'summarizing'  => 'Summarizing',
+        'ready'        => 'Ready',
+        'failed'       => 'Failed',
+    ],
+
+    'recording_uploaded'           => 'Recording uploaded, processing started.',
+    'recording_already_processing' => 'This meeting is already being processed.',
+    'only_organizer_can_upload'    => 'Only the meeting organizer can upload a recording.',
+    'not_meeting_participant'      => 'You are not allowed to view this meeting\'s transcript.',
 ];

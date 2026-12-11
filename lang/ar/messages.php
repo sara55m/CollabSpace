@@ -58,4 +58,18 @@ return [
     'meeting_created'              => 'تم إنشاء الاجتماع بنجاح.',
     'not_a_project_member'         => 'يمكنك إنشاء اجتماع في المشاريع التي أنت عضو فيها فقط.',
     'guests_not_in_shared_project' => 'يمكنك دعوة المستخدمين الذين يشاركونك في مشروع واحد على الأقل فقط.',
+
+    'processing_status' => [
+        'none'         => 'لا يوجد تسجيل',
+        'pending'      => 'في انتظار المعالجة',
+        'transcribing' => 'جارٍ تحويل الصوت إلى نص',
+        'summarizing'  => 'جارٍ التلخيص',
+        'ready'        => 'جاهز',
+        'failed'       => 'فشلت المعالجة',
+    ],
+
+    'recording_uploaded'           => 'تم رفع التسجيل وبدأت المعالجة.',
+    'recording_already_processing' => 'هذا الاجتماع قيد المعالجة بالفعل.',
+    'only_organizer_can_upload'    => 'يمكن لمنظم الاجتماع فقط رفع التسجيل.',
+    'not_meeting_participant'      => 'ليس لديك صلاحية لعرض نص هذا الاجتماع.',
 ];

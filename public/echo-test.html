@@ -28,7 +28,7 @@
     channel.bind('pusher:subscription_error', (e) => write('auth error: ' + JSON.stringify(e)));
 
     ['message.sent', 'message.updated', 'message.deleted',
-        'conversation.participants_updated', 'meeting.invited']
+        'conversation.participants_updated', 'meeting.invited','meeting.processing_failed','meeting.summary_ready']
         .forEach((name) => channel.bind(name, (data) => write(name + ': ' + JSON.stringify(data, null, 2))));
     }
   </script>

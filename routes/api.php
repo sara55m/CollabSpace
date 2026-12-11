@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MeetingController;
+use App\Http\Controllers\MeetingRecordingController;
 
 Route::prefix('auth')->group(function(){
 
@@ -66,6 +67,10 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::get('meetings/calendar',[MeetingController::class,'calendar']);
 
         Route::apiResource('meetings', MeetingController::class)->only(['store']);
+
+        //meeting ai features
+        Route::post('meetings/{meeting}/recording', [MeetingRecordingController::class, 'store']);
+        Route::get('meetings/{meeting}/transcript', [MeetingRecordingController::class, 'transcript']);
 
 });
 
